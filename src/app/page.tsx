@@ -1,4 +1,24 @@
-const projects = [
+import Image from "next/image";
+
+type ProjectArt =
+  | "faultline"
+  | "mallace"
+  | "forgeloop"
+  | "truss"
+  | "hive"
+  | "pinleads"
+  | "puzzld"
+  | "research";
+
+const projects: {
+  number: string;
+  category: string;
+  name: string;
+  description: string;
+  stack: string[];
+  href: string;
+  art: ProjectArt;
+}[] = [
   {
     number: "01",
     category: "AI incident engineering",
@@ -244,6 +264,348 @@ function SectionHeading({
   );
 }
 
+function ProjectPreview({ art }: { art: ProjectArt }) {
+  switch (art) {
+    case "faultline":
+      return (
+        <div className="art-window preview-faultline">
+          <div className="preview-topbar">
+            <b>faultline</b>
+            <span>Incidents</span>
+            <span>Services</span>
+            <i>DW</i>
+          </div>
+          <div className="preview-layout">
+            <aside className="preview-rail">
+              <b>Workspace</b>
+              <span>Overview</span>
+              <strong>Incidents <em>3</em></strong>
+              <span>Runbooks</span>
+              <span>Services</span>
+            </aside>
+            <div className="preview-main">
+              <span className="preview-kicker">INCIDENT / INC-284</span>
+              <h4>Checkout latency elevated</h4>
+              <div className="preview-alert">
+                <b>SEV 2</b>
+                <span>Investigating · 12 min</span>
+                <span>● Live</span>
+              </div>
+              <div className="preview-columns">
+                <div className="preview-panel">
+                  <b>Evidence timeline</b>
+                  <span>
+                    Deploy <strong>api v2.18.0</strong>
+                    <small>4 min ago</small>
+                  </span>
+                  <span>
+                    p95 latency <strong>1,842 ms</strong>
+                    <small>6 min ago</small>
+                  </span>
+                </div>
+                <div className="preview-panel">
+                  <b>Verified sources</b>
+                  <span>✓ <strong>3 logs linked</strong></span>
+                  <span>✓ <strong>2 commits checked</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    case "mallace":
+      return (
+        <div className="art-window preview-mallace">
+          <div className="preview-topbar">
+            <b>mallace <i>SECURITY</i></b>
+            <span>Overview</span>
+            <strong>Findings</strong>
+            <span>Projects</span>
+            <em>DW</em>
+          </div>
+          <div className="preview-main">
+            <span className="preview-kicker">REPOSITORY / CHECKOUT-API</span>
+            <h4>Security findings</h4>
+            <div className="preview-columns">
+              <div className="preview-panel preview-score">
+                <span>SECURITY SCORE</span>
+                <b>92<small>/100</small></b>
+                <em>↑ 14 this week</em>
+                <div className="preview-meter"><i /></div>
+              </div>
+              <div className="preview-panel preview-findings">
+                <b>Needs attention <small>3 findings</small></b>
+                <span>
+                  <i>CRITICAL</i>
+                  <strong>SQL injection in search</strong>
+                  <small>src/search.py · line 84</small>
+                </span>
+                <span>
+                  <i>HIGH</i>
+                  <strong>Unvalidated redirect</strong>
+                  <small>src/auth.py · line 39</small>
+                </span>
+              </div>
+            </div>
+            <div className="preview-review">
+              ✓ <b>Patch ready for review</b>
+              <span>2 regression tests passing</span>
+              <em>Review diff →</em>
+            </div>
+          </div>
+        </div>
+      );
+    case "forgeloop":
+      return (
+        <div className="art-window preview-forgeloop">
+          <div className="preview-topbar">
+            <b>ForgeLoop</b>
+            <span>Projects</span>
+            <strong>Runs</strong>
+            <span>Agents</span>
+            <em>+ New run</em>
+          </div>
+          <div className="preview-main">
+            <div className="preview-titleline">
+              <div>
+                <span className="preview-kicker">CHECKOUT API / RUN #128</span>
+                <h4>Improve checkout reliability</h4>
+              </div>
+              <b className="preview-status">● IN PROGRESS</b>
+            </div>
+            <div className="preview-board">
+              <section>
+                <b>QUEUED <i>1</i></b>
+                <article>
+                  <small>PLANNER</small>
+                  <strong>Map payment flow</strong>
+                  <span>Waiting for runner</span>
+                </article>
+              </section>
+              <section>
+                <b>RUNNING <i>2</i></b>
+                <article>
+                  <small>AGENT 01 · BACKEND</small>
+                  <strong>Add retry guard</strong>
+                  <span>Working · 03:42</span>
+                </article>
+                <article>
+                  <small>AGENT 02 · TESTS</small>
+                  <strong>Cover timeout case</strong>
+                  <span>Working · 02:18</span>
+                </article>
+              </section>
+              <section>
+                <b>REVIEW <i>1</i></b>
+                <article>
+                  <small>HUMAN CHECK</small>
+                  <strong>Validate patch</strong>
+                  <span>Evidence attached</span>
+                </article>
+              </section>
+            </div>
+          </div>
+        </div>
+      );
+    case "truss":
+      return (
+        <div className="art-window preview-truss">
+          <div className="preview-topbar">
+            <b>truss <i>AGENT RUNTIME</i></b>
+            <span>Workspace</span>
+            <strong>Providers</strong>
+            <span>Tools</span>
+            <em>● Runtime online</em>
+          </div>
+          <div className="preview-layout">
+            <aside className="preview-rail">
+              <b>CONFIGURATION</b>
+              <strong>Model providers</strong>
+              <span>Tool permissions</span>
+              <span>Workspace</span>
+              <span>Activity log</span>
+            </aside>
+            <div className="preview-main">
+              <span className="preview-kicker">PROVIDERS / 03 CONNECTED</span>
+              <h4>Choose a model provider</h4>
+              <div className="preview-provider">
+                <b>✳</b>
+                <span><strong>Anthropic</strong><small>Claude Sonnet 4.5</small></span>
+                <em>● Connected</em>
+              </div>
+              <div className="preview-provider">
+                <b>◈</b>
+                <span><strong>OpenAI</strong><small>GPT-5 · API key saved</small></span>
+                <em>● Connected</em>
+              </div>
+              <div className="preview-provider">
+                <b>⌘</b>
+                <span><strong>Ollama</strong><small>Local models · localhost:11434</small></span>
+                <em>● Local</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    case "hive":
+      return (
+        <div className="art-window preview-hive">
+          <div className="preview-terminalbar">
+            <span>hive</span>
+            <span>sessions / checkout-api</span>
+            <i>− □ ×</i>
+          </div>
+          <div className="preview-terminal">
+            <aside>
+              <b>SESSIONS <i>3</i></b>
+              <span>◉ <strong>fix-payment-retry</strong><small>working · 2m</small></span>
+              <span>◌ <strong>add-timeout-tests</strong><small>review ready</small></span>
+              <span>◉ <strong>update-readme</strong><small>working · 5m</small></span>
+              <div>+ new session</div>
+            </aside>
+            <div className="preview-console">
+              <span><i>~/checkout-api</i> git status</span>
+              <b>On branch <strong>fix/payment-retry</strong></b>
+              <span><i>~/checkout-api</i> cargo test</span>
+              <b>running 18 tests...</b>
+              <b className="terminal-success">test result: <strong>18 passed</strong> ✓</b>
+              <span className="terminal-prompt">❯ <i> _</i></span>
+            </div>
+          </div>
+        </div>
+      );
+    case "pinleads":
+      return (
+        <div className="art-window preview-pinleads">
+          <div className="preview-topbar">
+            <b>pinleads</b>
+            <span>Discover</span>
+            <strong>My leads</strong>
+            <span>Campaigns</span>
+            <em>JD</em>
+          </div>
+          <div className="preview-main">
+            <div className="preview-titleline">
+              <div>
+                <span className="preview-kicker">LEAD WORKSPACE</span>
+                <h4>Local businesses</h4>
+              </div>
+              <em className="preview-export">↓ Export CSV</em>
+            </div>
+            <div className="preview-stats">
+              <span><small>TOTAL LEADS</small><b>2,481</b></span>
+              <span><small>NEW THIS WEEK</small><b>+184</b></span>
+              <span><small>IN CAMPAIGN</small><b>326</b></span>
+            </div>
+            <div className="preview-table">
+              <div>
+                <b>BUSINESS</b><b>CATEGORY</b><b>LOCATION</b><b>STATUS</b>
+              </div>
+              <span>
+                <strong>Juniper &amp; Co.</strong><i>Restaurant</i>
+                <i>Redlands, CA</i><em>New</em>
+              </span>
+              <span>
+                <strong>Fieldwork Studio</strong><i>Design</i>
+                <i>Riverside, CA</i><em>Contacted</em>
+              </span>
+              <span>
+                <strong>Goodwin Dental</strong><i>Healthcare</i>
+                <i>Ontario, CA</i><em>New</em>
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+    case "puzzld":
+      return (
+        <div className="art-window preview-puzzld">
+          <div className="preview-topbar">
+            <b>puzzld <i>LEARNING STUDIO</i></b>
+            <span>My activities</span>
+            <strong>Worksheet maker</strong>
+            <em>Save draft</em>
+          </div>
+          <div className="preview-worksheet">
+            <div>
+              <span className="preview-kicker">GRADE 4 · SCIENCE</span>
+              <h4>Our solar system</h4>
+              <p>Crossword puzzle · 12 words</p>
+              <div className="preview-puzzle-grid">
+                <i> P </i><i> L </i><i> A </i><i> N </i><i> E </i><i> T </i><i />
+                <i /><i> O </i><i> R </i><i> B </i><i> I </i><i> T </i><i />
+                <i /><i /><i> S </i><i> U </i><i> N </i><i /><i />
+                <i /><i /><i /><i> M </i><i> O </i><i> O </i><i> N </i>
+                <i /><i /><i /><i /><i /><i /><i />
+                <i> S </i><i> T </i><i> A </i><i> R </i><i /><i /><i />
+              </div>
+            </div>
+            <aside>
+              <b>CLUES</b>
+              <strong>Across</strong>
+              <span>1. A large object that orbits a star</span>
+              <span>4. The path an object takes in space</span>
+              <strong>Down</strong>
+              <span>2. Earth&apos;s natural satellite</span>
+              <span>3. A glowing ball of gas in space</span>
+              <em>✦ Ready to print</em>
+            </aside>
+          </div>
+        </div>
+      );
+    case "research":
+      return (
+        <div className="art-window preview-research">
+          <div className="preview-topbar">
+            <b>ResearchOS</b>
+            <span>Library</span>
+            <strong>Projects</strong>
+            <span>Writing</span>
+            <em>＋ New project</em>
+          </div>
+          <div className="preview-layout">
+            <aside className="preview-rail">
+              <b>RESEARCH PROJECT</b>
+              <strong>AI in clinical care</strong>
+              <span>Questions</span>
+              <span>Sources <i>12</i></span>
+              <span>Evidence map</span>
+              <span>Draft</span>
+            </aside>
+            <div className="preview-main">
+              <span className="preview-kicker">RESEARCH QUESTION / 01</span>
+              <h4>How does AI affect clinical decisions?</h4>
+              <div className="preview-research-note">
+                <b>Current synthesis</b>
+                <p>
+                  Decision-support systems improve consistency when clinicians
+                  can inspect the evidence behind each recommendation.
+                </p>
+                <span>2 claims · 4 sources linked</span>
+              </div>
+              <div className="preview-citation">
+                <b>[01]</b>
+                <span>
+                  <strong>Clinical decision support and trust</strong>
+                  <small>Journal of Medical Systems · 2025</small>
+                </span>
+                <em>✓ Reviewed</em>
+              </div>
+              <div className="preview-citation">
+                <b>[02]</b>
+                <span>
+                  <strong>Human oversight in medical AI</strong>
+                  <small>Nature Digital Medicine · 2024</small>
+                </span>
+                <em>✓ Reviewed</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+  }
+}
+
 export default function Home() {
   return (
     <main id="top" className="site-shell mx-auto min-h-screen w-full">
@@ -296,23 +658,14 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <aside aria-label="Profile overview" className="hero-card">
-            <div className="hero-card-top">
-              <span className="eyebrow">PROFILE / 2026</span>
-              <span className="hero-card-index">01 — 04</span>
-            </div>
-            <p className="hero-quote">
-              “Make the system
-              <br />
-              prove it worked.”
-            </p>
-            <div className="hero-card-rule" />
-            <div className="hero-card-bottom">
-              <span>AI systems · Full-stack products</span>
-              <span className="hero-card-mark">DW</span>
-            </div>
-            <div aria-hidden="true" className="hero-orbit hero-orbit-one" />
-            <div aria-hidden="true" className="hero-orbit hero-orbit-two" />
+          <aside aria-label="Profile portrait" className="hero-portrait">
+            <Image
+              alt="Illustrated portrait of Daniel Wilson"
+              className="hero-photo"
+              fill
+              sizes="(max-width: 640px) 82vw, (max-width: 900px) 32vw, 380px"
+              src="/daniel-wilson.png"
+            />
           </aside>
         </section>
 
@@ -356,39 +709,7 @@ export default function Home() {
                   rel="noreferrer"
                   target="_blank"
                 >
-                  <div aria-hidden="true" className="art-window">
-                    <div className="art-window-bar">
-                      <span />
-                      <span />
-                      <span />
-                      <i>{project.name.toLowerCase()}.app</i>
-                    </div>
-                    <div className="art-window-body">
-                      <div className="art-sidebar">
-                        <b />
-                        <span />
-                        <span />
-                        <span />
-                      </div>
-                      <div className="art-content">
-                        <div className="art-content-heading" />
-                        <div className="art-content-row">
-                          <span />
-                          <span />
-                          <span />
-                        </div>
-                        <div className="art-chart">
-                          <span />
-                          <span />
-                          <span />
-                          <span />
-                          <span />
-                          <span />
-                          <span />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <ProjectPreview art={project.art} />
                   <span className="art-open">
                     <ArrowIcon />
                   </span>
@@ -544,7 +865,7 @@ export default function Home() {
           <a className="button button-light" href="mailto:hello@example.com">
             Start a conversation <ArrowIcon />
           </a>
-          <span className="contact-note">Replace hello@example.com with your preferred contact email.</span>
+          <span className="contact-note">danielwilson99992026@outlook.com</span>
         </section>
       </div>
 
